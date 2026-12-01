@@ -1,7 +1,6 @@
 package soulchasm.main.mobs.hostile;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.registries.MobRegistry;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
 import necesse.engine.util.GameRandom;
@@ -17,7 +16,6 @@ import necesse.entity.particle.Particle;
 import necesse.gfx.GameResources;
 import necesse.gfx.camera.GameCamera;
 import necesse.gfx.drawOptions.DrawOptions;
-import necesse.gfx.drawOptions.texture.TextureDrawOptions;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.inventory.lootTable.LootTable;
@@ -27,11 +25,11 @@ import necesse.level.maps.light.GameLight;
 import java.awt.*;
 import java.util.List;
 
-public class LostSoul extends FlyingHostileMob {
+public class ChasmLostSoul extends FlyingHostileMob {
     public static LootTable lootTable = new LootTable();
     public static GameTexture texture;
 
-    public LostSoul() {
+    public ChasmLostSoul() {
         super(400);
         this.setSpeed(50.0F);
         this.setFriction(0.8F);
@@ -87,13 +85,5 @@ public class LostSoul extends FlyingHostileMob {
             body.draw();
             eyes.draw();
         });
-    }
-
-    protected TextureDrawOptions getShadowDrawOptions(int x, int y, GameLight light, GameCamera camera) {
-        GameTexture shadowTexture = MobRegistry.Textures.human_shadow;
-        int res = shadowTexture.getHeight();
-        int drawX = camera.getDrawX(x) - res / 2;
-        int drawY = camera.getDrawY(y) - res / 2 + 4;
-        return shadowTexture.initDraw().sprite(0, 0, res).light(light).pos(drawX, drawY);
     }
 }

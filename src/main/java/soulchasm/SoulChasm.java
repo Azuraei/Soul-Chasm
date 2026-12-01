@@ -31,9 +31,6 @@ import necesse.level.gameObject.furniture.doubleBed.DoubleBedBaseObject;
 import necesse.level.gameTile.PathTiledTile;
 import necesse.level.gameTile.SimpleFloorTile;
 import necesse.level.gameTile.SimpleTiledFloorTile;
-import necesse.level.maps.biomes.forest.ForestBiome;
-import necesse.level.maps.biomes.plains.PlainsBiome;
-import necesse.level.maps.biomes.swamp.SwampBiome;
 import necesse.level.maps.presets.set.ChestRoomSet;
 import necesse.level.maps.presets.set.WallSet;
 import soulchasm.main.buffs.IdolShieldBuff;
@@ -270,7 +267,7 @@ public class SoulChasm {
         MobRegistry.registerMob("chasmdragon", ChasmDragon.class, true, true);
         MobRegistry.registerMob("chasmdragonbody", ChasmDragonBody.class, false, true);
         // = Hostile =
-        MobRegistry.registerMob("lostsoul", LostSoul.class, true);
+        MobRegistry.registerMob("chasmlostsoul", ChasmLostSoul.class, true);
         MobRegistry.registerMob("chasmwarriorstatue", ChasmWarriorStatue.class, true);
         MobRegistry.registerMob("chasmmagestatue", ChasmMageStatue.class, true);
         MobRegistry.registerMob("chasmmage", ChasmMage.class, true);
@@ -317,7 +314,7 @@ public class SoulChasm {
         // = Journal =
         JournalEntry soulChasmIncursion = registerJournalEntry("soulchasmincursion", new JournalEntry(BiomeRegistry.getBiome("soulchasm"), IncursionBiomeRegistry.getBiome("soulchasm")));
         soulChasmIncursion.addBiomeLootEntry("crystalizedsouloreitem", "alchemyshard", "upgradeshard", "chasmrockitem", "soulwoodlogitem");
-        soulChasmIncursion.addMobEntries("lostsoul", "chasmmage", "chasmmagestatue", "chasmwarriorstatue", "chasmdragon");
+        soulChasmIncursion.addMobEntries("chasmlostsoul", "chasmmage", "chasmmagestatue", "chasmwarriorstatue", "chasmdragon");
         // == Containers ==
         CAR_COLOR_CONTAINER = ContainerRegistry.registerContainer((client, uniqueSeed, content) -> new CarColorContainerForm(client, new CarColorContainer(client.getClient(), uniqueSeed, content)), (client, uniqueSeed, content, serverObject) -> new CarColorContainer(client, uniqueSeed, content));
         // == Plushies ==
@@ -385,7 +382,7 @@ public class SoulChasm {
         CarMob.texture_top =  GameTexture.fromFile("mobs/car_top");
         CarMob.texture_mask = GameTexture.fromFile("mobs/car_top_mask");
         // === Hostile Textures ===
-        LostSoul.texture = GameTexture.fromFile("mobs/lostsoul");
+        ChasmLostSoul.texture = GameTexture.fromFile("mobs/lostsoul");
         ChasmWarriorStatue.texture = GameTexture.fromFile("mobs/chasmwarriorstatue");
         ChasmMageStatue.texture = GameTexture.fromFile("mobs/chasmmagestatue");
         //GameTexture soulMageTexture = ;
