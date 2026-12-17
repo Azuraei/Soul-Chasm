@@ -2,7 +2,6 @@ package soulchasm.main.buffs.armorbuffs;
 
 import necesse.engine.localization.Localization;
 import necesse.engine.network.Packet;
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
 import necesse.engine.util.GameBlackboard;
@@ -17,9 +16,12 @@ import necesse.entity.mobs.buffs.staticBuffs.armorBuffs.setBonusBuffs.SetBonusBu
 import necesse.entity.particle.Particle;
 import necesse.gfx.GameResources;
 import necesse.gfx.gameTooltips.ListGameTooltips;
+import necesse.inventory.item.ItemStatTip;
 import necesse.level.maps.Level;
+import soulchasm.SoulChasm;
 
 import java.awt.*;
+import java.util.LinkedList;
 
 public class SoulArmorSetBonus extends SetBonusBuff implements BuffAbility {
     public SoulArmorSetBonus() {
@@ -37,11 +39,11 @@ public class SoulArmorSetBonus extends SetBonusBuff implements BuffAbility {
         Mob owner = buff.owner;
         float active = 10.0F;
         float cooldown = 5.0F;
-        owner.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("souldischargebuff"), owner, active, null), false);
-        owner.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("soularmorcooldown"), owner, cooldown, null), false);
+        owner.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_DISCHARGE_BUFF, owner, active, null), false);
+        owner.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_ARMOR_COOLDOWN, owner, cooldown, null), false);
         spawnParticles(player);
-        if(GameRandom.globalRandom.getChance(0.5) && owner.buffManager.hasBuff("souldischargebuff")){
-            buff.owner.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("souldischargesicknessdebuff"), buff.owner, 30F, null), false);
+        if(GameRandom.globalRandom.getChance(0.5) && owner.buffManager.hasBuff(SoulChasm.SOUL_DISCHARGE_BUFF.getID())){
+            buff.owner.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_DISCHARGE_SICKNESS_DEBUFF, buff.owner, 30F, null), false);
         }
     }
 
@@ -63,12 +65,19 @@ public class SoulArmorSetBonus extends SetBonusBuff implements BuffAbility {
     }
 
     public boolean canRunAbility(PlayerMob player, ActiveBuff buff, Packet content) {
-        return !buff.owner.buffManager.hasBuff("soularmorcooldown");
+        return !buff.owner.buffManager.hasBuff(SoulChasm.SOUL_ARMOR_COOLDOWN.getID());
     }
 
+    @Override
     public ListGameTooltips getTooltip(ActiveBuff ab, GameBlackboard blackboard) {
         ListGameTooltips tooltips = super.getTooltip(ab, blackboard);
         tooltips.add(Localization.translate("itemtooltip", "soularmorsetbonus"));
         return tooltips;
+    }
+
+    @Override
+    public void addStatTooltips(LinkedList<ItemStatTip> list, ActiveBuff currentValues, ActiveBuff lastValues) {
+        super.addStatTooltips(list, currentValues, lastValues);
+        currentValues.getModifierTooltipsBuilder(true, true).addLastValues(lastValues).buildToStatList(list);
     }
 }

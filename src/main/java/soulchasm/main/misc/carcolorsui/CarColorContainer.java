@@ -7,6 +7,7 @@ import necesse.inventory.InventoryItem;
 import necesse.inventory.PlayerInventorySlot;
 import necesse.inventory.container.Container;
 import necesse.inventory.container.customAction.StringCustomAction;
+import soulchasm.SoulChasm;
 import soulchasm.main.items.CarKeys;
 
 public class CarColorContainer extends Container {
@@ -27,10 +28,14 @@ public class CarColorContainer extends Container {
             @Override
             protected void run(String s) {
                 if (client.isServer()) {
-                    if (item.item instanceof CarKeys){
-                        item.getGndData().setInt("carColorIndex", Integer.parseInt(s));
-                    } else {
-                        System.out.println("CarKeys Error - invalid item!");
+                    if (item != null && item.item instanceof CarKeys) {
+                        try {
+                            int colorIndex = Integer.parseInt(s);
+                            if (colorIndex >= 0 && colorIndex < SoulChasm.carColors.size()) {
+                                item.getGndData().setInt("carColorIndex", colorIndex);
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
                     }
                     client.getServerClient().closeContainer(true);
                 }

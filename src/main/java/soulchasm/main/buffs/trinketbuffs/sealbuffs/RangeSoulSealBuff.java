@@ -17,8 +17,9 @@ import soulchasm.main.projectiles.weaponprojectiles.SoulBigBulletProjectile;
 public class RangeSoulSealBuff extends TrinketBuff {
     public RangeSoulSealBuff() {
     }
+    @Override
     public void init(ActiveBuff buff, BuffEventSubscriber eventSubscriber) {
-        buff.getGndData().getInt("currentcharge", 0);
+        buff.getGndData().setInt("currentcharge", 0);
     }
 
     public void onItemAttacked(ActiveBuff buff, int targetX, int targetY, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, GNDItemMap attackMap) {

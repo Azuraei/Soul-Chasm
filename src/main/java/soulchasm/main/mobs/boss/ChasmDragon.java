@@ -48,6 +48,7 @@ import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.inventory.lootTable.lootItem.RotationLootItem;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
+import soulchasm.SoulChasm;
 import soulchasm.main.misc.levelevents.grounderuptionevents.DragonGroundEruptionEvent;
 import soulchasm.main.misc.levelevents.spinningspawnerevents.SpinSpawnEvent;
 import soulchasm.main.misc.levelevents.spinningspawnerevents.SpinSpawnVisualEvent;
@@ -61,7 +62,12 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class ChasmDragon extends BossWormMobHead<ChasmDragonBody, ChasmDragon> {
-    public static RotationLootItem uniqueDrops = RotationLootItem.privateLootRotation(new LootItem("meleesoulsealtrinket"), new LootItem("rangesoulsealtrinket"), new LootItem("magicsoulsealtrinket"), new LootItem("summonsoulsealtrinket"));
+    public static RotationLootItem uniqueDrops = RotationLootItem.privateLootRotation(
+            new LootItem(SoulChasm.MELEE_SOUL_SEAL_ID),
+            new LootItem(SoulChasm.RANGE_SOUL_SEAL_ID),
+            new LootItem(SoulChasm.MAGIC_SOUL_SEAL_ID),
+            new LootItem(SoulChasm.SUMMON_SOUL_SEAL_ID)
+    );
     public static LootTable lootTable = new LootTable();
     public static LootTable privateLootTable;
     public static float lengthPerBodyPart = 40.0F;
@@ -73,9 +79,6 @@ public class ChasmDragon extends BossWormMobHead<ChasmDragonBody, ChasmDragon> {
     public static GameDamage soulDragonFlamethrowerDamage;
     public static GameDamage soulDragonCollisionDamage;
     public static GameDamage soulDragonEruptionDamage;
-    private static float dragonHeadAngle;
-    private static float dragonHeadX;
-    private static float dragonHeadY;
     public static MaxHealthGetter MAX_HEALTH;
     protected MobHealthScaling scaling = new MobHealthScaling(this);
     public EmptyMobAbility roarAbility;
@@ -233,10 +236,6 @@ public class ChasmDragon extends BossWormMobHead<ChasmDragonBody, ChasmDragon> {
             int drawY = camera.getDrawY(this.y);
             float headAngle = GameMath.fixAngle(GameMath.getAngle(new Point2D.Float(this.dx, this.dy)));
             final MobDrawable headDrawable = WormMobHead.getAngledDrawable(this, new GameSprite(texture, 0, 0, 64), null, light, (int)this.height, headAngle, drawX, drawY, 96, perspective);
-            dragonHeadAngle = headAngle;
-            dragonHeadX = x;
-            dragonHeadY = y;
-            //new ComputedObjectValue(null, () -> 0.0);
             ComputedObjectValue<GameLinkedList<WormMoveLine>.Element, Double> shoulderLine = WormMobHead.moveDistance(this.moveLines.getFirstElement(), 35.0);
             final MobDrawable shoulderDrawable;
             if (shoulderLine.object != null) {
@@ -420,11 +419,11 @@ public class ChasmDragon extends BossWormMobHead<ChasmDragonBody, ChasmDragon> {
 
         public void attack(T mob){
             float distance = 400;
-            float selfAngle = dragonHeadAngle;
+            float selfAngle = GameMath.fixAngle(GameMath.getAngle(new Point2D.Float(mob.dx, mob.dy)));
             double targetX = mob().x + distance*Math.cos(Math.toRadians(selfAngle));
             double targetY = mob().y + distance*Math.sin(Math.toRadians(selfAngle));
-            for(int i = -1; i < 1; i++){
-                SoulFlamethrowerProjectile projectile = new SoulFlamethrowerProjectile(mob.getLevel(), dragonHeadX, dragonHeadY, (float) targetX, (float) targetY, (int) (450 + mob.getCurrentSpeed()), ChasmDragon.soulDragonFlamethrowerDamage, mob);
+            for(int i = -1; i <= 1; i++){
+                SoulFlamethrowerProjectile projectile = new SoulFlamethrowerProjectile(mob.getLevel(), mob.x, mob.y, (float) targetX, (float) targetY, (int) (450 + mob.getCurrentSpeed()), ChasmDragon.soulDragonFlamethrowerDamage, mob);
                 projectile.setAngle(projectile.getAngle() + 10 * i);
                 mob.getLevel().entityManager.projectiles.add(projectile);
             }
@@ -449,7 +448,7 @@ public class ChasmDragon extends BossWormMobHead<ChasmDragonBody, ChasmDragon> {
         public void start(T mob, Blackboard<T> blackboard) {}
         public AINodeResult tickRunning(T mob, Blackboard<T> blackboard) {
             float distance = 800;
-            float selfAngle = dragonHeadAngle;
+            float selfAngle = GameMath.fixAngle(GameMath.getAngle(new Point2D.Float(mob.dx, mob.dy)));
             double targetX = mob().x + distance*Math.cos(Math.toRadians(selfAngle));
             double targetY = mob().y + distance*Math.sin(Math.toRadians(selfAngle));
             float angle = 40;

@@ -4,16 +4,16 @@ plugins {
 
 project.ext.modID = "endzio.soulchasm"
 project.ext.modName = "Soul Chasm"
-project.ext.modVersion = "2.5.21"
-project.ext.gameVersion = "1.4.0"
+project.ext.modVersion = "2.5.22"
+project.ext.gameVersion = "1.4.1"
 project.ext.modDescription = "Adds a new invasion and with it new items, mobs and more"
 project.ext.author = "Endzio"
 
 project.ext.clientside = false
 
 // The path to the games install directory
-def gameDirectory = "/home/echidna/.local/share/Steam/steamapps/common/Necesse"
-//def gameDirectory = "/home/azurei/.local/share/Steam/steamapps/common/Necesse"
+//def gameDirectory = "/home/echidna/.local/share/Steam/steamapps/common/Necesse"
+def gameDirectory = "/home/azurei/.local/share/Steam/steamapps/common/Necesse"
 
 // =================================================
 // ========== DO NOT EDIT BELOW THIS LINE ==========

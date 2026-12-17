@@ -1,7 +1,6 @@
 package soulchasm.main.mobs.summons;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
 import necesse.engine.util.GameRandom;
@@ -23,6 +22,7 @@ import necesse.gfx.drawOptions.DrawOptions;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.inventory.lootTable.LootTable;
+import soulchasm.SoulChasm;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
 import soulchasm.main.mobs.hostile.ChasmWarriorStatue;
@@ -53,7 +53,7 @@ public class SoulStatueSummon extends AttackingFollowingMob implements OEVicinit
     }
 
     public Buff[] getBuffs() {
-        return new Buff[]{BuffRegistry.getBuff("soulstatuebuff")};
+        return new Buff[]{SoulChasm.SOUL_STATUE_BUFF};
     }
 
     public int getBuffRange() {

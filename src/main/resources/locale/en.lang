@@ -19,7 +19,7 @@ soulwood=Phantom Wood
 chasmbrick=Soul Chasm Brick
 soultreesapling=Phantom Tree Sapling
 lunartear=Lunar Tear
-lunartearspath=Lunar Tears Path
+lunartearspath=Lunar Tear Patch
 soultorch=Phantom Torch
 bigsoulcrystal=Big Soul Crystal
 wispjarobject=Wisp Jar
@@ -88,9 +88,7 @@ chasmgrassseeditem=Soul Chasm Grass Seeds
 soulessence=Soul Essence
 wispitem=Wisp
 wispjar=Wisp Jar
-fireflyitem=Firefly
 fireflyjar=Firefly Jar
-soullantern=Soul Lantern
 soulmetalbar=Soul Metal Bar
 meleesoulsealtrinket=Melee Artifact Fragment
 summonsoulsealtrinket=Summon Artifact Fragment
@@ -103,31 +101,30 @@ idolsummon=Soul Idol
 lunartearflowerhead=Lunar Tear Flower
 tobeblindfold=Black Blindfold
 [itemtooltip]
-soulabsorbshield=Blocking damage shoots burst of flames towards attacker\nSuccessful block also increases shortly attack speed and resilience gain
+soulabsorbshield=Blocking damage shoots a burst of flames towards the attacker\nSuccessful block also briefly increases attack speed and resilience gain
 phantomfeathertrinket=Decreases max hp by 25% and grants additional four dash stacks
-soulstealertrinket=When in combat, slowly converts your max health into more damage\nOut of combat process is reversed
+soulstealertrinket=When in combat, slowly converts your max health into more damage\nOut of combat, the process is reversed
 pickaxeheadtrinket=Mining slowly increases mining speed, up to 150%
 phantomdasherstrinket=Sprint even faster\nWhile sprinting you take more damage\nGrants water walking
 soularmorsetbonus=Press [input=setability] to increase attack and movement speed for short time\nUsing ability when buffed extends its time, but has 50% chance of applying debuff
-soulsealfragment=Fragment of whole
+soulsealfragment=Fragment of a whole
 soulsealfull=Whole again
 soulsealfragment2=Creates projectile that matches your weapon
 soulsealsummonfragment=Using summoner weapon summons spirit to aid you in battle\nSpirit's strength is based on weapon's stats
 soulsealbalanced=Bonds with new power
 soulsealbalanced2=Increases all damage dealt by 10%
 soulmetalswordtip=Hitting enemy summons spirit swords
-soulscythe=Charging to second or greater level applies Bleeding Soul on target\nBleeding Soul decreases armor and damages overtime\nFully charged attacks shoot a decelerating, piercing projectile
+soulscythe=Charging to second or greater level applies Bleeding Soul on target\nBleeding Soul decreases armor and damages over time\nFully charged attacks shoot a decelerating, piercing projectile
 soulmetalbowtip=Press [input=mouse2] to activate overcharge mode\nWhen in overcharge, you gain significant attack speed bonus
-soulmetalrevolvertip=Converts regular bullets into soul infused ones\nHitting enemy with soul infused bullet marks it\nEnemy marked three times are weakened and take damage over time
+soulmetalrevolvertip=Converts regular bullets into soul infused ones\nHitting an enemy with a soul infused bullet marks it\nEnemies marked three times are weakened and take damage over time
 soulmetalspeartip=Can be thrown\nCreates small explosion on hit
 cartip=[input=mouse2] in inventory to change color
-soulsealfollowerbuff=Has heard your call
 bigjarobject=Can be used to store and display item
 glowingbugs=Small, glowing creature
 glowingjarobject=Provides small amount of light when placed or held
-bookofsoulstip=Shoots slowly big, homing projectile
-bookofsoulssecondarytip=Press [input=mouse2] to activate energy overflow and shoot rapidly smaller, homing projectiles
-soulstatuetip=Summons Soul Idol to aid you in battle\nIdol buffs nearby players in range\nWhen over 80% of hp, buffs damage and attack speed, regenerates hp and resilience
+bookofsoulstip=Slowly shoots a big, homing projectile
+bookofsoulssecondarytip=Press [input=mouse2] to activate energy overflow and rapidly shoot smaller, homing projectiles
+soulstatuetip=Summons Soul Idol to aid you in battle\nIdol buffs nearby players in range\nWhen over 80% HP, buffs damage and attack speed, and regenerates HP and resilience
 argemiaplushie=Argemia Plushie
 fairplushie=Fair Plushie
 v1plushie=V1 Plushie
@@ -141,11 +138,10 @@ rockplushie=Rock Plushie
 [mob]
 chasmdragon=Ancient Dragon
 chasmdragonbody=Ancient Dragon
-lostsoul=Lost Soul
+chasmlostsoul=Lost Soul
 chasmwarriorstatue=Warrior Statue
 lessersoul=Ghost
 wisp=Wisp
-firefly=Fireflies
 chasmmagestatue=Soul Idol
 chasmmage=Spirit Summoner
 sealghostsummon=Lesser Soul

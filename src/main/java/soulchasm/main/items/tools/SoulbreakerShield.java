@@ -1,7 +1,6 @@
 package soulchasm.main.items.tools;
 
 import necesse.engine.localization.Localization;
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.sound.SoundEffect;
 import necesse.engine.sound.SoundManager;
 import necesse.engine.util.GameBlackboard;
@@ -18,6 +17,7 @@ import necesse.inventory.InventoryItem;
 import necesse.inventory.item.trinketItem.ShieldTrinketItem;
 import necesse.inventory.lootTable.presets.IncursionTrinketsLootTable;
 import necesse.level.maps.Level;
+import soulchasm.SoulChasm;
 import soulchasm.main.projectiles.bossprojectiles.SoulFlamethrowerProjectile;
 
 import java.awt.*;
@@ -64,7 +64,7 @@ public class SoulbreakerShield extends ShieldTrinketItem {
                 mob.getLevel().entityManager.projectiles.add(projectile);
             }
         }
-        mob.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("soulabsorbshieldbuff"), mob, 4F, null), false);
+        mob.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_ABSORB_SHIELD_BUFF, mob, 4F, null), false);
         this.drawBlockParticles(mob);
     }
 

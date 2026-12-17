@@ -21,13 +21,11 @@ import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
 
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 
 public class BigJarObject extends GameObject {
     public static GameTexture texture;
-    public ArrayList<InventoryItem> list;
 
     public BigJarObject() {
         this.mapColor = new Color(224, 246, 244, 152);

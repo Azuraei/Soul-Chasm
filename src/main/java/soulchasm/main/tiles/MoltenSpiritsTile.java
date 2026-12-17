@@ -78,7 +78,7 @@ public class MoltenSpiritsTile extends LiquidTile {
                 }
             }
             mob.startGenericCooldown("lavadamage", 500L);
-            mob.addBuff(new ActiveBuff(BuffRegistry.getBuffID("soulfirebuff"), mob, 10.0F, (Attacker)null), true);
+            mob.addBuff(new ActiveBuff(SoulChasm.SOUL_FIRE_BUFF, mob, 10.0F, (Attacker)null), true);
         }
     }
 

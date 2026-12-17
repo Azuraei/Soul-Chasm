@@ -26,8 +26,9 @@ public class ChasmGrassTile extends TerrainSplatterTile {
         this.isOrganic = true;
     }
 
+    @Override
     public LootTable getLootTable(Level level, int tileX, int tileY) {
-        return new LootTable(new ChanceLootItem(0.08F, "chasmgrassseeditem"));
+        return new LootTable(new ChanceLootItem(0.08F, SoulChasm.CHASM_GRASS_SEED_ITEM_ID));
     }
 
     public void addSimulateLogic(Level level, int x, int y, long ticks, SimulatePriorityList list, boolean sendChanges) {

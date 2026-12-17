@@ -17,6 +17,7 @@ import necesse.inventory.lootTable.LootTable;
 import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
+import soulchasm.SoulChasm;
 
 import java.awt.*;
 import java.awt.geom.Point2D;
@@ -24,7 +25,7 @@ import java.util.List;
 
 public class Wisp extends CritterMob {
     public static GameTexture texture;
-    public static LootTable lootTable = new LootTable(new LootItem("wispitem"));
+    public static LootTable lootTable = new LootTable(new LootItem(SoulChasm.WISP_ITEM_ID));
     public Trail trail;
     private float toMove;
     public float moveAngle;

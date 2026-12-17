@@ -18,14 +18,14 @@ import necesse.level.maps.light.GameLight;
 import java.awt.*;
 import java.util.List;
 
-public class SouldSwordProjectile extends Projectile {
+public class SoulSwordProjectile extends Projectile {
     public float fadeInAndOutMod;
 
-    public SouldSwordProjectile(){
+    public SoulSwordProjectile(){
 
     }
 
-    public SouldSwordProjectile(Level level, float x, float y, float targetX, float targetY, float targetSpeed, int distance, GameDamage damage, int knockback, Mob owner) {
+    public SoulSwordProjectile(Level level, float x, float y, float targetX, float targetY, float targetSpeed, int distance, GameDamage damage, int knockback, Mob owner) {
         this.setLevel(level);
         this.x = x;
         this.y = y;
@@ -72,7 +72,7 @@ public class SouldSwordProjectile extends Projectile {
             GameLight light = level.getLightLevel(this);
             int drawX = camera.getDrawX(this.x) - 2;
             int drawY = camera.getDrawY(this.y) - 2;
-            final TextureDrawOptions options = SouldSwordProjectile.this.texture.initDraw().light(light.minLevelCopy(Math.min(light.getLevel() + 100.0F, 150.0F))).rotate(this.getAngle() + 45.0F, 2, 2).pos(drawX, drawY - (int)this.getHeight()).alpha(fadeInAndOutMod);
+            final TextureDrawOptions options = SoulSwordProjectile.this.texture.initDraw().light(light.minLevelCopy(Math.min(light.getLevel() + 100.0F, 150.0F))).rotate(this.getAngle() + 45.0F, 2, 2).pos(drawX, drawY - (int)this.getHeight()).alpha(fadeInAndOutMod);
             list.add(new EntityDrawable(this) {
                 public void draw(TickManager tickManager) {
                     options.draw();

@@ -12,8 +12,8 @@ import necesse.entity.particle.Particle;
 import java.awt.*;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class SoulofSoulsOverchargeBuff extends Buff {
-    public SoulofSoulsOverchargeBuff() {
+public class BookOfSoulsOverchargeBuff extends Buff {
+    public BookOfSoulsOverchargeBuff() {
         this.canCancel = false;
         this.isImportant = true;
         this.isVisible = true;

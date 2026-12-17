@@ -23,7 +23,7 @@ public class LunarTearObject extends GrassObject {
     @Override
     public LootTable getLootTable(Level level, int layerID, int tileX, int tileY) {
         LootTable lootTableBase = super.getLootTable(level, layerID, tileX, tileY);
-        lootTableBase.items.add(new ChanceLootItem(0.01F, "lunartearflowerhead"));
+        lootTableBase.items.add(new ChanceLootItem(0.01F, SoulChasm.LUNAR_TEAR_FLOWER_HEAD_ID));
         return lootTableBase;
     }
 

@@ -32,12 +32,11 @@ public class MagicSoulSealBuff extends TrinketBuff {
                 if(!attackerMob.isManaExhausted) {
                     float velocity = 200.0F * attackerMob.buffManager.getModifier(BuffModifiers.PROJECTILE_VELOCITY);
                     for(int i = 0; i < 3; i++){
-                        GameRandom random = new GameRandom();
                         GameDamage finalDamage = ((MagicProjectileToolItem) item.item).getAttackDamage(item).modFinalMultiplier(0.6F);
                         Point2D.Float dir = GameMath.normalize(attackerMob.x - (float) targetX, attackerMob.y - (float) targetY);
-                        int offsetDistance = random.getIntBetween(50, 100);
+                        int offsetDistance = GameRandom.globalRandom.getIntBetween(50, 100);
                         Point2D.Float offset = new Point2D.Float(dir.x * (float) offsetDistance, dir.y * (float) offsetDistance);
-                        offset = GameMath.getPerpendicularPoint(offset, (float) random.getIntBetween(-50, 50), dir);
+                        offset = GameMath.getPerpendicularPoint(offset, (float) GameRandom.globalRandom.getIntBetween(-50, 50), dir);
                         SoulMissileProjectile projectile = new SoulMissileProjectile(level, attackerMob.x + offset.x, attackerMob.y + offset.y, (float) targetX, (float) targetY, velocity, 800, finalDamage.modDamage(0.33F), 25, attackerMob);
                         level.entityManager.projectiles.add(projectile);
                     }

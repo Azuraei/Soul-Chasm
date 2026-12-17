@@ -22,14 +22,15 @@ import necesse.inventory.item.ItemInteractAction;
 import necesse.inventory.item.toolItem.projectileToolItem.magicProjectileToolItem.MagicProjectileToolItem;
 import necesse.inventory.lootTable.presets.IncursionMagicWeaponsLootTable;
 import necesse.level.maps.Level;
-import soulchasm.main.projectiles.weaponprojectiles.BookofSoulsProjectile;
-import soulchasm.main.projectiles.weaponprojectiles.BookofSoulsSmallProjectile;
+import soulchasm.SoulChasm;
+import soulchasm.main.projectiles.weaponprojectiles.BookOfSoulsProjectile;
+import soulchasm.main.projectiles.weaponprojectiles.BookOfSoulsSmallProjectile;
 
 import java.awt.*;
 import java.awt.geom.Point2D;
 import java.util.LinkedList;
-public class BookofSouls extends MagicProjectileToolItem implements ItemInteractAction {
-    public BookofSouls() {
+public class BookOfSouls extends MagicProjectileToolItem implements ItemInteractAction {
+    public BookOfSouls() {
         super(1400, IncursionMagicWeaponsLootTable.incursionMagicWeapons);
         this.rarity = Rarity.EPIC;
         this.attackAnimTime.setBaseValue(600);
@@ -61,17 +62,17 @@ public class BookofSouls extends MagicProjectileToolItem implements ItemInteract
         float energy = gndData.getFloat("energy");
         energy = GameMath.limit(energy, 0.0F, 1.0F);
         gndData.setFloat("energy", energy);
-        player.buffManager.getBuff("bookofsoulbuff").getGndData().setFloat("energy", energy);
+        player.buffManager.getBuff(SoulChasm.BOOK_OF_SOULS_BUFF.getID()).getGndData().setFloat("energy", energy);
     }
     public void tickHolding(InventoryItem item, PlayerMob player) {
         GNDItemMap gndData = item.getGndData();
         float currentEnergy = gndData.getFloat("energy");
-        player.buffManager.addBuff(new ActiveBuff("bookofsoulbuff", player, 0.2F, null), false);
+        player.buffManager.addBuff(new ActiveBuff(SoulChasm.BOOK_OF_SOULS_BUFF, player, 0.2F, null), false);
         energyCalculations(player,gndData);
         if(gndData.getBoolean("altFireActive")){
             if(currentEnergy > 0){
                 gndData.setFloat("energy",(float)(currentEnergy - 0.0005));
-                player.buffManager.addBuff(new ActiveBuff("soulofsoulsoverchargebuff", player, 0.2F, null), false);
+                player.buffManager.addBuff(new ActiveBuff(SoulChasm.BOOK_OF_SOULS_OVERCHARGE_BUFF, player, 0.2F, null), false);
             } else {
                 if(player.getLevel().isClient()){
                     SoundManager.playSound(GameResources.fadedeath1, SoundEffect.effect(player).volume(1.0F).pitch(0.6F));
@@ -96,8 +97,8 @@ public class BookofSouls extends MagicProjectileToolItem implements ItemInteract
         float currentEnergy = item.getGndData().getFloat("energy");
         if(!gndData.getBoolean("altFireActive") && !attackerMob.buffManager.hasBuff("soulofsoulsoverchargebuff")){
             item.getGndData().setFloat("energy", (float)(currentEnergy + 0.025 * this.getAttackDamage(item).finalDamageMultiplier));
-            BookofSoulsProjectile projectile = new BookofSoulsProjectile(level, attackerMob, attackerMob.x, attackerMob.y, (float)x, (float)y, this.getProjectileVelocity(item, attackerMob), 1000, this.getAttackDamage(item), this.getKnockback(item, attackerMob));
-            projectile.setModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
+            BookOfSoulsProjectile projectile = new BookOfSoulsProjectile(level, attackerMob, attackerMob.x, attackerMob.y, (float)x, (float)y, this.getProjectileVelocity(item, attackerMob), 1000, this.getAttackDamage(item), this.getKnockback(item, attackerMob));
+            projectile.addModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
             projectile.resetUniqueID(new GameRandom(seed));
             attackerMob.addAndSendAttackerProjectile(projectile, 30);
         } else {
@@ -107,7 +108,7 @@ public class BookofSouls extends MagicProjectileToolItem implements ItemInteract
             int projectiles = 4;
             for(int i = 0; i < projectiles; ++i) {
                 Point2D.Float dir = GameMath.getAngleDir(angle + GameRandom.globalRandom.getFloatBetween(-randomAngleOffset, randomAngleOffset));
-                BookofSoulsSmallProjectile projectile = new BookofSoulsSmallProjectile(level, attackerMob, attackerMob.x, attackerMob.y, (float)x + dir.x * 80.0F, (float)y + dir.y * 80.0F, this.getProjectileVelocity(item, attackerMob), 800, this.getAttackDamage(item).modDamage(0.3F), 5);
+                BookOfSoulsSmallProjectile projectile = new BookOfSoulsSmallProjectile(level, attackerMob, attackerMob.x, attackerMob.y, (float)x + dir.x * 80.0F, (float)y + dir.y * 80.0F, this.getProjectileVelocity(item, attackerMob), 800, this.getAttackDamage(item).modDamage(0.3F), 5);
                 projectile.resetUniqueID(new GameRandom(seed));
                 projectile.resetUniqueID(new GameRandom(seed));
                 attackerMob.addAndSendAttackerProjectile(projectile, 30);

@@ -2,9 +2,7 @@ package soulchasm.main.incursion;
 
 import necesse.engine.GameEvents;
 import necesse.engine.events.worldGeneration.*;
-import necesse.engine.registries.BiomeRegistry;
 import necesse.engine.registries.ObjectRegistry;
-import necesse.engine.registries.TileRegistry;
 import necesse.engine.util.GameRandom;
 import necesse.engine.util.LevelIdentifier;
 import necesse.engine.world.WorldEntity;
@@ -19,6 +17,7 @@ import necesse.level.maps.incursion.BiomeExtractionIncursionData;
 import necesse.level.maps.incursion.BiomeMissionIncursionData;
 import necesse.level.maps.incursion.IncursionBiome;
 import necesse.level.maps.presets.Preset;
+import soulchasm.SoulChasm;
 import soulchasm.main.misc.presets.ChasmArenaPreset;
 import soulchasm.main.misc.presets.ChasmBigShrinePreset;
 import soulchasm.main.misc.presets.ChasmShrinePreset;
@@ -30,8 +29,10 @@ public class SoulChasmIncursionLevel extends IncursionLevel {
 
     public SoulChasmIncursionLevel(LevelIdentifier identifier, BiomeMissionIncursionData incursion, WorldEntity worldEntity, AltarData altarData) {
         super(identifier, 150, 150, incursion, worldEntity);
-        this.baseBiome = BiomeRegistry.getBiome("soulchasm");
+        this.baseBiome = SoulChasm.SOUL_CHASM_BIOME;
         this.isCave = true;
+        this.upgradeShardsRockID = "upgradeshardchasmrock";
+        this.alchemyShardsRockID = "alchemyshardchasmrock";
         this.generateLevel(incursion, altarData);
     }
 
@@ -46,17 +47,17 @@ public class SoulChasmIncursionLevel extends IncursionLevel {
         int centerX = this.tileWidth / 2;
         int centerY = this.tileHeight / 2;
 
-        //STRUCTURES
+        // Structures
         GameEvents.triggerEvent(new GenerateCaveStructuresEvent(this, cg, presets), (e) -> {
-            cg.generateRandomCrates(0.03F, ObjectRegistry.getObjectID("chasmcrates"));
-            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.025F, 6, 7.0F, 20.0F, 4.0F, 8.0F, TileRegistry.getTileID("chasmfloortile"), 0.7F, false);
-            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.04F, 2, 7.0F, 25.0F, 3.0F, 12.0F, TileRegistry.getTileID("moltenspirits"), 1.0F, true);
-            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.025F, 6, 7.0F, 20.0F, 1.0F, 3.0F, TileRegistry.getTileID("chasmcracktile"), 0.8F, false);
+            cg.generateRandomCrates(0.03F, SoulChasm.chasmCratesID);
+            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.025F, 6, 7.0F, 20.0F, 4.0F, 8.0F, SoulChasm.chasmFloorTileID, 0.7F, false);
+            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.04F, 2, 7.0F, 25.0F, 3.0F, 12.0F, SoulChasm.moltenSpiritsTileID, 1.0F, true);
+            GenerationTools.generateRandomSmoothTileVeins(this, cg.random, 0.025F, 6, 7.0F, 20.0F, 1.0F, 3.0F, SoulChasm.chasmCrackTileID, 0.8F, false);
             this.liquidManager.calculateShores();
-            //Big shrine
+            // Big shrine
             Preset shrineBig = new ChasmBigShrinePreset(cg.random);
             presets.findRandomValidPositionAndApply(cg.random, 5, shrineBig, 10, false, false);
-            //Shrine
+            // Shrine
             int shrineAmount = cg.random.getIntBetween(3, 5);
             for(int ix = 0; ix < shrineAmount; ++ix) {
                 Preset shrine = new ChasmShrinePreset(10,cg.random);
@@ -69,28 +70,25 @@ public class SoulChasmIncursionLevel extends IncursionLevel {
         });
         GameEvents.triggerEvent(new GeneratedCaveStructuresEvent(this, cg, presets));
 
-        //DECORATIONS
+        // Decorations
         GameEvents.triggerEvent(new GenerateCaveMiniBiomesEvent(this, cg), (e) -> {
-            cg.generateRandomSingleRocks(ObjectRegistry.getObjectID("chasmrocks"), 0.005F);
-            cg.generateRandomSingleRocks(ObjectRegistry.getObjectID("chasmrocksmall"), 0.01F);
-            cg.generateRandomSingleRocks(ObjectRegistry.getObjectID("chasmdebree"), 0.008F);
-            cg.generateRandomSingleRocks(ObjectRegistry.getObjectID("bigsoulcrystal"), 0.006F);
-            cg.generateRandomSingleRocks(ObjectRegistry.getObjectID("soullantern"), 0.0015F);
+            cg.generateRandomSingleRocks(SoulChasm.chasmRocksID, 0.005F);
+            cg.generateRandomSingleRocks(SoulChasm.chasmRockSmallID, 0.01F);
+            cg.generateRandomSingleRocks(SoulChasm.chasmDebreeID, 0.008F);
+            cg.generateRandomSingleRocks(SoulChasm.bigSoulCrystalID, 0.006F);
+            cg.generateRandomSingleRocks(SoulChasm.soulLanternID, 0.0015F);
         });
         GameEvents.triggerEvent(new GeneratedCaveMiniBiomesEvent(this, cg));
 
-        //INCURSION
+        // Incursion stuff
         IncursionBiome.addReturnPortal(this, (float) (centerX * 32.0 + 16), (float) (centerY * 32.0 + 16));
         GenerationTools.checkValid(this);
         if (incursionData instanceof BiomeExtractionIncursionData) {
-            cg.generateGuaranteedOreVeins(100, 8, 16, ObjectRegistry.getObjectID("crystalizedsoul"));
+            cg.generateGuaranteedOreVeins(100, 8, 16, SoulChasm.crystalizedSoulID);
         }
-        cg.generateGuaranteedOreVeins(75, 6, 12, ObjectRegistry.getObjectID("upgradeshardchasmrock"));
-        cg.generateGuaranteedOreVeins(75, 6, 12, ObjectRegistry.getObjectID("alchemyshardchasmrock"));
+        cg.generateGuaranteedOreVeins(75, 6, 12, ObjectRegistry.getObjectID(this.upgradeShardsRockID));
+        cg.generateGuaranteedOreVeins(75, 6, 12, ObjectRegistry.getObjectID(this.alchemyShardsRockID));
         this.generateOresBasedOnPerks(altarData, cg, this, this.baseBiome, cg.random);
         GameEvents.triggerEvent(new GeneratedCaveOresEvent(this, cg));
-    }
-    public LootTable getCrateLootTable() {
-        return LootTablePresets.incursionCrate;
     }
 }

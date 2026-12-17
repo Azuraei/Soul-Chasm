@@ -8,6 +8,7 @@ import necesse.entity.trails.Trail;
 import necesse.gfx.GameResources;
 import necesse.gfx.gameTexture.GameSprite;
 import necesse.level.maps.LevelObjectHit;
+import soulchasm.SoulChasm;
 
 import java.awt.*;
 
@@ -32,7 +33,7 @@ public class SoulRevolverProjectile extends BulletProjectile {
     public void doHitLogic(Mob mob, LevelObjectHit object, float x, float y) {
         if (this.getLevel().isServer()) {
             if (mob != null) {
-                mob.buffManager.addBuff(new ActiveBuff("souldeathmarkstackbuff", mob, 6F, this.getAttackOwner()), true);
+                mob.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_DEATH_MARK_STACK_BUFF, mob, 6F, this.getAttackOwner()), true);
             }
         }
     }

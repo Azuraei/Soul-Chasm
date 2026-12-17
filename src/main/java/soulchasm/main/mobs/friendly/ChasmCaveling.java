@@ -18,15 +18,17 @@ public class ChasmCaveling extends CavelingMob {
         this.popParticleColor = SoulChasm.chasmStoneLightMapColor;
         this.singleRockSmallStringID = "chasmrocksmall";
         if (this.item == null) {
-            this.item = GameRandom.globalRandom.getOneOf(new InventoryItem("crystalizedsouloreitem", GameRandom.globalRandom.getIntBetween(8, 12)));
+            this.item = GameRandom.globalRandom.getOneOf(new InventoryItem(SoulChasm.CRYSTALIZED_SOUL_ORE_ITEM_ID, GameRandom.globalRandom.getIntBetween(8, 12)));
         }
     }
 
+    @Override
     public LootTable getLootTable() {
         return super.getLootTable();
     }
 
+    @Override
     public LootTable getCavelingDropsAsLootTable() {
-        return new LootTable(new LootItem("crystalizedsouloreitem", 1));
+        return new LootTable(new LootItem(SoulChasm.CRYSTALIZED_SOUL_ORE_ITEM_ID, 1));
     }
 }

@@ -6,8 +6,8 @@ import necesse.entity.mobs.buffs.BuffEventSubscriber;
 import necesse.entity.mobs.buffs.staticBuffs.Buff;
 import necesse.gfx.gameFont.FontManager;
 
-public class BookofSoulBuff extends Buff {
-    public BookofSoulBuff() {
+public class BookOfSoulsBuff extends Buff {
+    public BookOfSoulsBuff() {
     }
     public void init(ActiveBuff buff, BuffEventSubscriber eventSubscriber) {
         this.shouldSave = false;

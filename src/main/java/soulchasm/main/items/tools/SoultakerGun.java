@@ -62,7 +62,7 @@ public class SoultakerGun extends GunProjectileToolItem {
         } else {
             projectile = new SoulRevolverProjectile(attackerMob.x, attackerMob.y, x, y, this.getFlatVelocity(item), range, this.getAttackDamage(item), this.getKnockback(item, attackerMob), attackerMob);
         }
-        projectile.setModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
+        projectile.addModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
         projectile.dropItem = dropItem;
         projectile.getUniqueID(new GameRandom(seed));
         attackerMob.addAndSendAttackerProjectile(projectile, this.moveDist);

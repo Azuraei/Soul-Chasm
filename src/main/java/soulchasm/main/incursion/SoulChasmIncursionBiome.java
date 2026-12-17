@@ -13,6 +13,7 @@ import necesse.inventory.lootTable.lootItem.ChanceLootItem;
 import necesse.inventory.lootTable.lootItem.LootItem;
 import necesse.level.maps.IncursionLevel;
 import necesse.level.maps.incursion.*;
+import soulchasm.SoulChasm;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -25,16 +26,19 @@ public class SoulChasmIncursionBiome extends IncursionBiome {
         super("chasmdragon");
     }
 
+    @Override
     public Collection<Item> getExtractionItems(IncursionData incursionData) {
-        return Collections.singleton(ItemRegistry.getItem("crystalizedsouloreitem"));
+        return Collections.singleton(ItemRegistry.getItem(SoulChasm.CRYSTALIZED_SOUL_ORE_ITEM_ID));
     }
 
+    @Override
     public LootTable getHuntDrop(IncursionData incursionData) {
-        return new LootTable(new ChanceLootItem(0.7F, "soulcore"));
+        return new LootTable(new ChanceLootItem(0.7F, SoulChasm.SOUL_CORE_ID));
     }
 
+    @Override
     public LootTable getBossDrop(IncursionData incursionData) {
-        return new LootTable(super.getBossDrop(incursionData), LootItem.between("soulessence", 20, 25), new ChanceLootItem(0.25F, "carkeys"));
+        return new LootTable(super.getBossDrop(incursionData), LootItem.between(SoulChasm.SOUL_ESSENCE_ID, 20, 25), new ChanceLootItem(0.25F, SoulChasm.CAR_KEYS_ID));
     }
 
     public TicketSystemList<Supplier<IncursionData>> getAvailableIncursions(int tabletTier, IncursionData incursionData) {
@@ -66,8 +70,9 @@ public class SoulChasmIncursionBiome extends IncursionBiome {
         return gatewayColors;
     }
 
+    @Override
     public LootTable getExtraIncursionDrops(Mob mob) {
         LootTable mobDrops = super.getExtraIncursionDrops(mob);
-        return mob.isBoss() ? new LootTable(mobDrops, new LootItem("soulessence", 1)) : mobDrops;
+        return mob.isBoss() ? new LootTable(mobDrops, new LootItem(SoulChasm.SOUL_ESSENCE_ID, 1)) : mobDrops;
     }
 }

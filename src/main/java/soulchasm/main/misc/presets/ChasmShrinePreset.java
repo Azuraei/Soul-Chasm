@@ -1,7 +1,5 @@
 package soulchasm.main.misc.presets;
 
-import necesse.engine.registries.ObjectRegistry;
-import necesse.engine.registries.TileRegistry;
 import necesse.engine.util.GameRandom;
 import necesse.level.maps.presets.Preset;
 import soulchasm.SoulChasm;
@@ -14,9 +12,9 @@ public class ChasmShrinePreset extends Preset {
         super(size, size);
         int mid = this.width / 2;
         int maxDistance = size / 2 * 32;
-        int floor1 = TileRegistry.getTileID("chasmbrickfloortile");
-        int floor2 = TileRegistry.getTileID("chasmfloortile");
-        int monument = ObjectRegistry.getObjectID("chasmmonumentobject");
+        int floor1 = SoulChasm.chasmBrickFloorTileID;
+        int floor2 = SoulChasm.chasmFloorTileID;
+        int monument = SoulChasm.chasmMonumentObjectID;
 
         Point point = new Point(size/2, size/2);
         for(int x = 0; x < this.width; ++x) {
@@ -37,9 +35,9 @@ public class ChasmShrinePreset extends Preset {
         }
         this.setObject(point.x, point.y, monument);
         this.addInventory(SoulChasm.chasmShrineLootTable, random, point.x, point.y, monument);
-        this.setObject(point.x+4, point.y, ObjectRegistry.getObjectID("chasmstatueobject"), 3);
-        this.setObject(point.x-4, point.y, ObjectRegistry.getObjectID("chasmstatueobject"), 1);
-        this.setObject(point.x, point.y+4, ObjectRegistry.getObjectID("chasmstatueobject"), 0);
-        this.setObject(point.x, point.y-4, ObjectRegistry.getObjectID("chasmstatueobject"), 2);
+        this.setObject(point.x+4, point.y, SoulChasm.chasmStatueObjectID, 3);
+        this.setObject(point.x-4, point.y, SoulChasm.chasmStatueObjectID, 1);
+        this.setObject(point.x, point.y+4, SoulChasm.chasmStatueObjectID, 0);
+        this.setObject(point.x, point.y-4, SoulChasm.chasmStatueObjectID, 2);
     }
 }

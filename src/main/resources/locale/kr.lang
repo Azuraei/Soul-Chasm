@@ -88,9 +88,7 @@ chasmgrassseeditem=영혼 균열 풀 씨앗
 soulessence=영혼의 정수
 wispitem=도깨비불
 wispjar=도깨비불 병
-fireflyitem=반딧불
 fireflyjar=반딧불 병
-soullantern=영혼 랜턴
 soulmetalbar=소울메탈 주괴
 meleesoulsealtrinket=근접 아티팩트 파편
 summonsoulsealtrinket=소환 아티팩트 파편
@@ -121,7 +119,6 @@ soulmetalbowtip=[input=mouse2]를 눌러 과충전 모드 발동\n과충전 시 
 soulmetalrevolvertip=일반 탄환을 영혼이 깃든 탄환으로 변환합니다.\n3회 맞은 적은 약화 상태가 되어 지속 피해를 입습니다.
 soulmetalspeartip=투척 가능\n명중 시 작은 폭발 발생
 cartip=인벤토리 내에서 [input=mouse2]로 색상 변경 가능
-soulsealfollowerbuff=당신의 부름에 응답했습니다
 bigjarobject=아이템을 담고 전시할 수 있습니다
 glowingbugs=작고 빛나는 생물
 glowingjarobject=배치 또는 들고 있을 때 작은 빛을 제공합니다
@@ -141,11 +138,10 @@ rockplushie=바위 봉제인형
 [mob]
 chasmdragon=고대 드래곤
 chasmdragonbody=고대 드래곤
-lostsoul=길 잃은 영혼
+chasmlostsoul=길 잃은 영혼
 chasmwarriorstatue=전사의 석상
 lessersoul=유령
 wisp=도깨비불
-firefly=반딧불
 chasmmagestatue=영혼의 우상
 chasmmage=영혼 소환사
 sealghostsummon=하급 영혼

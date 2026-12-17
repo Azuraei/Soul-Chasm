@@ -3,12 +3,9 @@ package soulchasm.main.projectiles.weaponprojectiles;
 import necesse.engine.gameLoop.tickManager.TickManager;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.PacketWriter;
-import necesse.engine.util.GameMath;
-import necesse.engine.util.GameRandom;
 import necesse.entity.mobs.GameDamage;
 import necesse.entity.mobs.Mob;
 import necesse.entity.mobs.PlayerMob;
-import necesse.entity.particle.Particle;
 import necesse.entity.projectile.followingProjectile.FollowingProjectile;
 import necesse.entity.trails.Trail;
 import necesse.gfx.GameResources;
@@ -19,20 +16,16 @@ import necesse.gfx.drawables.LevelSortedDrawable;
 import necesse.gfx.drawables.OrderableDrawables;
 import necesse.gfx.gameTexture.GameSprite;
 import necesse.level.maps.Level;
-import necesse.level.maps.LevelObjectHit;
 import necesse.level.maps.light.GameLight;
-import soulchasm.SoulChasm;
 
 import java.awt.*;
-import java.awt.geom.Point2D;
 import java.util.List;
-
-public class BookofSoulsProjectile extends FollowingProjectile {
-    public BookofSoulsProjectile() {
+public class BookOfSoulsSmallProjectile extends FollowingProjectile {
+    public BookOfSoulsSmallProjectile() {
         this.height = 18.0F;
     }
 
-    public BookofSoulsProjectile(Level level, Mob owner, float x, float y, float targetX, float targetY, float speed, int distance, GameDamage damage, int knockback) {
+    public BookOfSoulsSmallProjectile(Level level, Mob owner, float x, float y, float targetX, float targetY, float speed, int distance, GameDamage damage, int knockback) {
         this();
         this.setLevel(level);
         this.setOwner(owner);
@@ -59,24 +52,15 @@ public class BookofSoulsProjectile extends FollowingProjectile {
 
     public void init() {
         super.init();
-        this.turnSpeed = 0.2F;
+        this.turnSpeed = 0.1F;
         this.givesLight = true;
         this.trailOffset = -8.0F;
         this.clearTargetPosWhenAligned = true;
-    }
-
-    private void spawnBreakParticles(Level level, float x, float y){
-        for(int i = 0; i < 35; ++i) {
-            int angle = GameRandom.globalRandom.nextInt(360);
-            Point2D.Float dir = GameMath.getAngleDir((float)angle);
-            level.entityManager.addParticle(x, y, Particle.GType.COSMETIC).sprite(SoulChasm.particleBookSection).fadesAlpha(1.0F, 0.8F).fadesAlphaTime(0, 800).size((options, lifeTime, timeAlive, lifePercent) -> {
-            }).height(12.0F).movesConstant((float)GameRandom.globalRandom.getIntBetween(15, 30) * dir.x, (float)GameRandom.globalRandom.getIntBetween(15, 30) * dir.y).sizeFades(22, 12).modify((options, lifeTime, timeAlive, lifePercent) -> {
-            }).lifeTime(850);
-        }
+        this.piercing = 1;
     }
 
     public Trail getTrail() {
-        Trail trail = new Trail(this, this.getLevel(), new Color(0, 170, 242), 40.0F, 350, this.height);
+        Trail trail = new Trail(this, this.getLevel(), new Color(0, 170, 242), 20.0F, 150, this.height);
         trail.sprite = new GameSprite(GameResources.chains, 7, 0, 32);
         return trail;
     }
@@ -90,23 +74,25 @@ public class BookofSoulsProjectile extends FollowingProjectile {
     }
 
     public void updateTarget() {
-        this.findTarget((m) -> m.isHostile, 100.0F, 300.0F);
+        this.findTarget((m) -> m.isHostile, 100.0F, 200.0F);
         if (this.target != null) {
             this.targetPos = null;
         }
     }
 
-    @Override
-    public void doHitLogic(Mob mob, LevelObjectHit object, float x, float y) {
-        super.doHitLogic(mob, object, x, y);
-        if(this.getLevel().isClient()){
-            if (mob != null || object != null) {
-                spawnBreakParticles(this.getLevel(), x, y);
-            }
+    public float getTurnSpeed(int targetX, int targetY, float delta) {
+        return this.getTurnSpeed(delta) * this.getTurnSpeedMod(targetX, targetY, 10.0F, 180.0F, 160.0F);
+    }
+
+    public float getTurnSpeedMod(int targetX, int targetY, float maxMod, float maxAngle, float maxDistance) {
+        float distance = (float)(new Point(targetX, targetY)).distance((double)this.getX(), (double)this.getY());
+        if (distance < maxDistance && distance > 5.0F) {
+            float deltaAngle = Math.abs(this.getAngleDifference(this.getAngleToTarget((float)targetX, (float)targetY)));
+            float angleMod = deltaAngle > maxAngle ? 1.0F : (deltaAngle - maxAngle) / maxAngle;
+            float distMod = Math.abs(distance - maxDistance) / maxDistance;
+            return 1.0F + distMod * maxMod + angleMod * maxMod;
         } else {
-            int range = 50;
-            Rectangle targetBox = new Rectangle((int)targetX - range, (int)targetY - range, range * 2, range * 2);
-            this.streamTargets(this.getOwner(), targetBox).filter((m) -> this.canHit(m) && m.getDistance(targetX, targetY) <= (float)range).forEach((m) -> m.isServerHit(this.getDamage().modDamage(0.5F), m.x - x, m.y - y, (float)this.knockback, this));
+            return 1.0F;
         }
     }
 

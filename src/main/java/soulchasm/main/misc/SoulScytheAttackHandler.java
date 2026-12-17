@@ -13,6 +13,7 @@ import necesse.entity.projectile.modifiers.ResilienceOnHitProjectileModifier;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.enchants.ToolItemModifiers;
 import necesse.inventory.item.toolItem.swordToolItem.greatswordToolItem.GreatswordToolItem;
+import soulchasm.SoulChasm;
 import soulchasm.main.projectiles.weaponprojectiles.SoulScytheProjectile;
 import soulchasm.main.projectiles.weaponprojectiles.SoulScytheSmallProjectile;
 
@@ -40,7 +41,7 @@ public class SoulScytheAttackHandler extends GreatswordAttackHandler {
         float finalVelocity = (float)Math.round(this.toolItem.getEnchantment(this.item).applyModifierLimited(ToolItemModifiers.VELOCITY, ToolItemModifiers.VELOCITY.defaultBuffManagerValue) * velocity * (Float)this.attackerMob.buffManager.getModifier(BuffModifiers.PROJECTILE_VELOCITY));
         Projectile projectile = new SoulScytheProjectile(this.attackerMob.getLevel(),this.attackerMob, this.attackerMob.x, this.attackerMob.y, this.attackerMob.x + dir.x * 100.0F, this.attackerMob.y + dir.y * 100.0F, finalVelocity, (int)((float)this.toolItem.getAttackRange(this.item) * rangeMod), this.toolItem.getAttackDamage(this.item).modDamage(0.7F), 5);
         GameRandom random = new GameRandom(this.seed);
-        projectile.setModifier(new ResilienceOnHitProjectileModifier(toolItem.getResilienceGain(item)));
+        projectile.addModifier(new ResilienceOnHitProjectileModifier(toolItem.getResilienceGain(item)));
         projectile.resetUniqueID(random);
         this.attackerMob.addAndSendAttackerProjectile(projectile, 60);
         if(buffMode){
@@ -63,6 +64,6 @@ public class SoulScytheAttackHandler extends GreatswordAttackHandler {
     }
 
     private void applyEffect() {
-        attackerMob.buffManager.addBuff(new ActiveBuff("soulscythebuff", attackerMob, 1.5F, null), false);
+        attackerMob.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_SCYTHE_BUFF, attackerMob, 1.5F, null), false);
     }
 }

@@ -49,7 +49,7 @@ public class CursedTrident extends ThrowToolItem {
     public InventoryItem onAttack(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, int seed, GNDItemMap mapContent) {
         GameRandom random = new GameRandom(seed);
         Projectile projectile = ProjectileRegistry.getProjectile("soulspearprojectile", level, attackerMob.x, attackerMob.y, (float)x, (float)y, (float)this.getThrowingVelocity(item, attackerMob), this.getAttackRange(item), this.getAttackDamage(item), this.getKnockback(item, attackerMob), attackerMob);
-        projectile.setModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
+        projectile.addModifier(new ResilienceOnHitProjectileModifier(this.getResilienceGain(item)));
         projectile.resetUniqueID(random);
         attackerMob.addAndSendAttackerProjectile(projectile, 30);
         return item;

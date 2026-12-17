@@ -5,7 +5,6 @@ import necesse.engine.input.Control;
 import necesse.engine.network.Packet;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.PacketWriter;
-import necesse.engine.registries.BuffRegistry;
 import necesse.entity.mobs.Attacker;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.buffs.ActiveBuff;
@@ -14,6 +13,7 @@ import necesse.entity.mobs.buffs.BuffEventSubscriber;
 import necesse.entity.mobs.buffs.staticBuffs.StaminaBuff;
 import necesse.entity.mobs.buffs.staticBuffs.armorBuffs.trinketBuffs.TrinketBuff;
 import necesse.gfx.camera.GameCamera;
+import soulchasm.SoulChasm;
 
 public class PhantomDashersBuff extends TrinketBuff implements ActiveBuffAbility {
     public void init(ActiveBuff buff, BuffEventSubscriber eventSubscriber) {
@@ -43,18 +43,18 @@ public class PhantomDashersBuff extends TrinketBuff implements ActiveBuffAbility
         if (!player.isServer() || !Settings.strictServerAuthority) {
             StaminaBuff.readStaminaData(player, reader);
         }
-        player.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("phantomdashersactivebuff"), player, 1.0F, (Attacker)null), false);
+        player.buffManager.addBuff(new ActiveBuff(SoulChasm.PHANTOM_DASHERS_ACTIVE_BUFF, player, 1.0F, (Attacker)null), false);
     }
 
     public boolean tickActiveAbility(PlayerMob player, ActiveBuff buff, boolean isRunningClient) {
         if (player.inLiquid()) {
-            player.buffManager.removeBuff(BuffRegistry.getBuff("phantomdashersactivebuff"), false);
+            player.buffManager.removeBuff(SoulChasm.PHANTOM_DASHERS_ACTIVE_BUFF, false);
         } else {
-            ActiveBuff speedBuff = player.buffManager.getBuff(BuffRegistry.getBuff("phantomdashersactivebuff"));
+            ActiveBuff speedBuff = player.buffManager.getBuff(SoulChasm.PHANTOM_DASHERS_ACTIVE_BUFF);
             if (speedBuff != null) {
                 speedBuff.setDurationLeftSeconds(1.0F);
             } else {
-                player.buffManager.addBuff(new ActiveBuff(BuffRegistry.getBuff("phantomdashersactivebuff"), player, 1.0F, (Attacker)null), false);
+                player.buffManager.addBuff(new ActiveBuff(SoulChasm.PHANTOM_DASHERS_ACTIVE_BUFF, player, 1.0F, (Attacker)null), false);
             }
 
             if ((player.moveX != 0.0F || player.moveY != 0.0F) && (player.dx != 0.0F || player.dy != 0.0F)) {
@@ -73,6 +73,6 @@ public class PhantomDashersBuff extends TrinketBuff implements ActiveBuffAbility
     }
 
     public void onActiveAbilityStopped(PlayerMob player, ActiveBuff buff) {
-        player.buffManager.removeBuff(BuffRegistry.getBuff("phantomdashersactivebuff"), false);
+        player.buffManager.removeBuff(SoulChasm.PHANTOM_DASHERS_ACTIVE_BUFF, false);
     }
 }

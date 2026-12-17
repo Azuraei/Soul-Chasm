@@ -1,35 +1,10 @@
 package soulchasm.main.items.trinkets.sealtrinkets;
 
-import necesse.engine.localization.Localization;
-import necesse.engine.registries.BuffRegistry;
-import necesse.engine.util.GameBlackboard;
-import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.buffs.staticBuffs.armorBuffs.trinketBuffs.TrinketBuff;
-import necesse.gfx.gameTooltips.ListGameTooltips;
-import necesse.inventory.InventoryItem;
-import necesse.inventory.item.trinketItem.TrinketItem;
-import necesse.inventory.lootTable.presets.IncursionTrinketsLootTable;
+import soulchasm.SoulChasm;
 
-
-public class RangeSoulSealTrinket extends TrinketItem {
-
+public class RangeSoulSealTrinket extends SoulSealBaseTrinket {
     public RangeSoulSealTrinket() {
-        super(Rarity.EPIC, 1000, IncursionTrinketsLootTable.incursionTrinkets);
-        this.disabledBy.add("summonsoulsealtrinket");
-        this.disabledBy.add("magicsoulsealtrinket");
-        this.disabledBy.add("rangesoulsealtrinket");
-        this.disabledBy.add("meleesoulsealtrinket");
-        this.disabledBy.add("soulsealtrinket");
-        this.disabledBy.add("balancedsealtrinket");
-    }
-    public TrinketBuff[] getBuffs(InventoryItem item) {
-        return new TrinketBuff[]{(TrinketBuff)BuffRegistry.getBuff("rangesoulsealbuff")};
-    }
-
-    public ListGameTooltips getPreEnchantmentTooltips(InventoryItem item, PlayerMob perspective, GameBlackboard blackboard) {
-        ListGameTooltips tooltips = super.getPreEnchantmentTooltips(item, perspective, blackboard);
-        tooltips.add(Localization.translate("itemtooltip", "soulsealfragment"));
-        tooltips.add(Localization.translate("itemtooltip", "soulsealfragment2"));
-        return tooltips;
+        super(Rarity.EPIC, 1000, FRAGMENT_DISABLED_BY, new TrinketBuff[]{SoulChasm.RANGE_SOUL_SEAL_BUFF}, "soulsealfragment", "soulsealfragment2");
     }
 }

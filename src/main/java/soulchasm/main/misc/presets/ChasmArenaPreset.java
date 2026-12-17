@@ -1,9 +1,8 @@
 package soulchasm.main.misc.presets;
 
-import necesse.engine.registries.ObjectRegistry;
-import necesse.engine.registries.TileRegistry;
 import necesse.engine.util.GameRandom;
 import necesse.level.maps.presets.Preset;
+import soulchasm.SoulChasm;
 
 import java.awt.*;
 
@@ -12,16 +11,16 @@ public class ChasmArenaPreset extends Preset {
         super(size, size);
         int mid = size / 2;
         int maxDistance = size / 2 * 32;
-        int grasstile = TileRegistry.getTileID("chasmgrass");
-        int soulstonetile = TileRegistry.getTileID("chasmbrickfloortile");
-        int additionaltile = TileRegistry.getTileID("chasmfloortile");
-        int tree = ObjectRegistry.getObjectID("soultree");
-        int treesappling = ObjectRegistry.getObjectID("soultreesapling");
-        int grass = ObjectRegistry.getObjectID("chasmgrassobject");
-        int lunartear = ObjectRegistry.getObjectID("lunartear");
-        int lunartearpath = ObjectRegistry.getObjectID("lunartearspath");
-        int wall = ObjectRegistry.getObjectID("chasmbrickwall");
-        int spike = ObjectRegistry.getObjectID("altarspikeobject");
+        int grasstile = SoulChasm.chasmGrassTileID;
+        int soulstonetile = SoulChasm.chasmBrickFloorTileID;
+        int additionaltile = SoulChasm.chasmFloorTileID;
+        int tree = SoulChasm.soulTreeID;
+        int treesappling = SoulChasm.soulTreeSaplingID;
+        int grass = SoulChasm.chasmGrassObjectID;
+        int lunartear = SoulChasm.lunarTearID;
+        int lunartearpath = SoulChasm.lunarTearsPathID;
+        int wall = SoulChasm.chasmBrickWallID;
+        int spike = SoulChasm.altarSpikeObjectID;
 
         for(int x = 0; x < this.width; ++x) {
             for(int y = 0; y < this.height; ++y) {

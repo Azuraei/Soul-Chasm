@@ -81,7 +81,7 @@ public class ChasmMageStatue extends HostileMob implements OEVicinityBuff {
     }
 
     public Buff[] getBuffs() {
-        return new Buff[]{BuffRegistry.getBuff("idolshieldbuff")};
+        return new Buff[]{SoulChasm.IDOL_SHIELD_BUFF};
     }
 
     public int getBuffRange() {

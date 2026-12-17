@@ -1,6 +1,7 @@
 package soulchasm.main.projectiles.bossprojectiles;
 
 import necesse.engine.gameLoop.tickManager.TickManager;
+import necesse.engine.registries.BuffRegistry;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.GameRandom;
 import necesse.entity.ParticleTypeSwitcher;
@@ -46,9 +47,9 @@ public class SoulFlamethrowerProjectile extends Projectile {
         this.piercing = 3;
         this.givesLight = true;
         this.setWidth(25.0F);
-        if (this.getLevel().isClient()) {
-            int amount = this.distance / 16;
-            this.spawnSprayParticles(amount);
+
+        if (this.isClient()) {
+            this.spawnSprayParticles(20);
         }
     }
 
@@ -94,7 +95,7 @@ public class SoulFlamethrowerProjectile extends Projectile {
         super.doHitLogic(mob, object, x, y);
         boolean hitMob = mob != null;
         if (hitMob) {
-            ActiveBuff ab = new ActiveBuff("soulfirebuff", mob, 5.0F, this.getOwner());
+            ActiveBuff ab = new ActiveBuff(SoulChasm.SOUL_FIRE_BUFF.getStringID(), mob, 5.0F, this.getOwner());
             mob.addBuff(ab, false);
         }
 

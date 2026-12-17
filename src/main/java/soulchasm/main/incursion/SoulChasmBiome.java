@@ -14,18 +14,23 @@ public class SoulChasmBiome extends Biome {
 
     public SoulChasmBiome() {
     }
+    @Override
     public AbstractMusicList getLevelMusic(Level level, PlayerMob perspective) {
         return new MusicList(MusicRegistry.VoidsEmbrace);
     }
+
+    @Override
     public MobSpawnTable getCritterSpawnTable(Level level) {
         return critters;
     }
+
+    @Override
     public MobSpawnTable getMobSpawnTable(Level level) {
         return mobs;
     }
 
     static {
         critters = (new MobSpawnTable()).add(25, "chasmcaveling").add(100, "wisp");
-        mobs = (new MobSpawnTable()).add(80, "lostsoul").add(60, "chasmmage").add(10, "chasmmagestatue").add(10, "chasmwarriorstatue");
+        mobs = (new MobSpawnTable()).add(80, "chasmlostsoul").add(60, "chasmmage").add(10, "chasmmagestatue").add(10, "chasmwarriorstatue");
     }
 }

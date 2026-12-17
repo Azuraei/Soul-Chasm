@@ -1,7 +1,6 @@
 package soulchasm.main.items.trinkets;
 
 import necesse.engine.localization.Localization;
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.util.GameBlackboard;
 import necesse.entity.mobs.PlayerMob;
 import necesse.entity.mobs.buffs.staticBuffs.armorBuffs.trinketBuffs.TrinketBuff;
@@ -9,6 +8,7 @@ import necesse.gfx.gameTooltips.ListGameTooltips;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.trinketItem.TrinketItem;
 import necesse.inventory.lootTable.presets.IncursionTrinketsLootTable;
+import soulchasm.SoulChasm;
 
 public class PhantomDashersTrinket extends TrinketItem {
     public PhantomDashersTrinket() {
@@ -26,6 +26,6 @@ public class PhantomDashersTrinket extends TrinketItem {
     }
 
     public TrinketBuff[] getBuffs(InventoryItem item) {
-        return new TrinketBuff[]{(TrinketBuff) BuffRegistry.getBuff("phantomdashersbuff")};
+        return new TrinketBuff[]{SoulChasm.PHANTOM_DASHERS_BUFF};
     }
 }

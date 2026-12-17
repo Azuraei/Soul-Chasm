@@ -88,9 +88,7 @@ chasmgrassseeditem=灵渊草种
 soulessence=灵魂精华
 wispitem=光魂
 wispjar=光魂瓶
-fireflyitem=萤火虫
 fireflyjar=萤火瓶
-soullantern=魂灯
 soulmetalbar=灵魂金属锭
 meleesoulsealtrinket=近战遗物碎片
 summonsoulsealtrinket=召唤遗物碎片
@@ -121,7 +119,6 @@ soulmetalbowtip=按下 [input=mouse2] 进入超载模式；超载期间大幅提
 soulmetalrevolvertip=将普通子弹转化为注入灵魂之力的子弹；命中敌人会标记目标；被标记三次的敌人将被削弱并持续受到伤害
 soulmetalspeartip=可投掷；命中时产生小型爆炸
 cartip=在背包中按下 [input=mouse2] 可更改颜色
-soulsealfollowerbuff=已响应你的召唤
 bigjarobject=可用于存放或展示物品
 glowingbugs=微小发光生物
 glowingjarobject=放置或手持时提供微弱光源
@@ -141,11 +138,10 @@ rockplushie=石头毛绒玩具
 [mob]
 chasmdragon=古龙
 chasmdragonbody=古龙躯干
-lostsoul=迷失之魂
+chasmlostsoul=迷失之魂
 chasmwarriorstatue=战士雕像
 lessersoul=游魂
 wisp=光魂
-firefly=萤火虫群
 chasmmagestatue=灵魂偶像
 chasmmage=灵魂召唤师
 sealghostsummon=次级游魂

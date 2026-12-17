@@ -1,8 +1,6 @@
 package soulchasm.main.tiles;
 
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.registries.DamageTypeRegistry;
-import necesse.engine.registries.TileRegistry;
 import necesse.engine.util.GameRandom;
 import necesse.entity.mobs.GameDamage;
 import necesse.entity.mobs.Mob;
@@ -21,6 +19,8 @@ import necesse.level.maps.light.GameLight;
 
 import java.awt.*;
 import java.util.Arrays;
+
+import soulchasm.SoulChasm;
 
 import static necesse.level.gameTile.LiquidTile.LAVA_ATTACKER;
 import static soulchasm.SoulChasm.chasmMagmaMapColor;
@@ -82,7 +82,7 @@ public class ChasmCrackTile extends TerrainSplatterTile {
 
     @Override
     public LootTable getLootTable(Level level, int tileX, int tileY) {
-        return new LootTable(new LootItem("chasmrockitem", 1), new ChanceLootItem(0.1F,"soulcore"));
+        return new LootTable(new LootItem(SoulChasm.CHASM_ROCK_ITEM_ID, 1), new ChanceLootItem(0.1F, SoulChasm.SOUL_CORE_ID));
     }
 
     public void tick(Mob mob, Level level, int x, int y) {
@@ -94,13 +94,13 @@ public class ChasmCrackTile extends TerrainSplatterTile {
                 mob.isServerHit(new GameDamage(DamageTypeRegistry.TRUE, dmg), 0.0F, 0.0F, 0.0F, LAVA_ATTACKER);
             }
             mob.startGenericCooldown("lavadmg", 500);
-            mob.addBuff(new ActiveBuff(BuffRegistry.getBuffID("soulfirebuff"), mob, 5.0F, null), true);
+            mob.addBuff(new ActiveBuff(SoulChasm.SOUL_FIRE_BUFF, mob, 5.0F, null), true);
         }
     }
 
     @Override
     public int getDestroyedTile() {
-        return TileRegistry.getTileID("chasmrocktile");
+        return SoulChasm.chasmRockTileID;
     }
 
     public void tickEffect(Level level, int x, int y) {

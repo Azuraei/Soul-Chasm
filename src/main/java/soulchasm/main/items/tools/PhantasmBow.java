@@ -2,7 +2,6 @@ package soulchasm.main.items.tools;
 
 import necesse.engine.localization.Localization;
 import necesse.engine.network.gameNetworkData.GNDItemMap;
-import necesse.engine.registries.BuffRegistry;
 import necesse.engine.util.GameBlackboard;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.GameRandom;
@@ -19,6 +18,7 @@ import necesse.inventory.item.arrowItem.ArrowItem;
 import necesse.inventory.item.toolItem.projectileToolItem.bowProjectileToolItem.BowProjectileToolItem;
 import necesse.inventory.lootTable.presets.IncursionBowWeaponsLootTable;
 import necesse.level.maps.Level;
+import soulchasm.SoulChasm;
 import soulchasm.main.projectiles.sealprojectiles.SoulArrowProjectile;
 
 import java.awt.geom.Point2D;
@@ -37,23 +37,23 @@ public class PhantasmBow extends BowProjectileToolItem implements ItemInteractAc
     }
 
     public boolean canLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, InventoryItem item) {
-        boolean hasBuffs = attackerMob.buffManager.hasBuff("soulbowbuff") || attackerMob.buffManager.hasBuff("soulbowcooldownbuff") ;
+        boolean hasBuffs = attackerMob.buffManager.hasBuff(SoulChasm.SOUL_BOW_BUFF.getID()) || attackerMob.buffManager.hasBuff(SoulChasm.SOUL_BOW_COOLDOWN_BUFF.getID());
         return !hasBuffs;
     }
 
     public InventoryItem onLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int seed, GNDItemMap mapContent) {
         float duration = 5;
-        attackerMob.buffManager.addBuff(new ActiveBuff("soulbowbuff", attackerMob, duration, null), false);
-        attackerMob.buffManager.addBuff(new ActiveBuff("soulbowcooldownbuff", attackerMob, duration*4, null), false);
+        attackerMob.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_BOW_BUFF, attackerMob, duration, null), false);
+        attackerMob.buffManager.addBuff(new ActiveBuff(SoulChasm.SOUL_BOW_COOLDOWN_BUFF, attackerMob, duration*4, null), false);
         return item;
     }
 
     public float getItemCooldownPercent(InventoryItem item, PlayerMob perspective) {
-        return perspective.buffManager.getBuffDurationLeftSeconds(BuffRegistry.getBuff("soulbowcooldownbuff")) / 8.0F;
+        return perspective.buffManager.getBuffDurationLeftSeconds(SoulChasm.SOUL_BOW_COOLDOWN_BUFF) / 8.0F;
     }
     @Override
     public Projectile getProjectile(Level level, int x, int y, ItemAttackerMob attackerMob, InventoryItem item, int seed, ArrowItem arrow, boolean consumeAmmo, GNDItemMap mapContent) {
-        boolean altFire = attackerMob.buffManager.hasBuff("soulbowbuff");
+        boolean altFire = attackerMob.buffManager.hasBuff(SoulChasm.SOUL_BOW_BUFF.getID());
         float velocity = arrow.modVelocity((float)this.getProjectileVelocity(item, attackerMob));
         int range = arrow.modRange(this.getAttackRange(item));
         GameDamage damage = arrow.modDamage(this.getAttackDamage(item));
